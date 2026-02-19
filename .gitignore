@@ -1,0 +1,15 @@
+# Project build files
+/build
+/*.rbxl
+/*.rbxlx
+/*.rbxm
+/*.rbxmx
+
+# Wally managed packages
+/Packages
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+sourcemap.json
