@@ -1,6 +1,6 @@
 [package]
 name = "ahmoin/connections"
-version = "1.0.5"
+version = "1.0.6"
 registry = "https://github.com/UpliftGames/wally-index"
 exclude = ["**"]
 include = ["src", "src/*", "default.project.json", "wally.toml", "LICENSE"]

@@ -11,7 +11,7 @@
 local Packages = script.Parent.Parent.Parent
 local Signal = require(Packages.Signal)
 
-export type EitherConnection = RBXScriptConnection & Signal.SignalConnection
+export type EitherConnection = RBXScriptConnection | Signal.SignalConnection | () -> ()
 
 local Connections = {}
 Connections.__index = Connections
@@ -48,7 +48,11 @@ end
 
 function Connections.disconnect(self: ClassType)
 	for _, connection in self._connections do
-		connection:Disconnect()
+		if typeof(connection) == "function" then
+			(connection :: () -> ())()
+		else
+			(connection :: RBXScriptConnection):Disconnect()
+		end
 	end
 
 	self._connections = {}
